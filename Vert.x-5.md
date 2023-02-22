@@ -13,11 +13,33 @@ After two years and a few minor versions, it is time to deliver a new major Vert
 - This document is not a roadmap, rather a description of what Vert.x 5 shall be and not be
 - This document targets Vert.x 5 (i.e 5.x releases)
 
+## Development
+
+We expect Vert.x 5 to be released in 2023.
+
+## Impacts
+
+### Vert.x 4
+
+Vert.x 4 will continue to get new features while Vert.x 5 is in development.
+
+After Vert.x 5 is released, Vert.x 4 will remain supported for 2 years.
+
 ## Major changes
 
-### Supported Java versions
+### JVM
+
+#### Supported Java versions
 
 We will recommend using the latest Java LTS version and support Java 11 as minimum Java version.
+
+#### Java 11
+
+- Biased locking removal: Address biased locking removal in [Java 15](https://openjdk.org/jeps/374).
+- Finalizer removal: Replace various usage of Java finalizer with Java cleaner.
+- Cleanup: Some code present in Vert.x 4 for Java 8 will be removed
+  - Codegen Java 8 compiler bug fixes
+  - Verticle extra classpath support based on multi release jar
 
 ### Codegen
 
@@ -28,6 +50,14 @@ We will recommend using the latest Java LTS version and support Java 11 as minim
 ### Netty 5
 
 The Vert.x public API is coupled to Netty 4, by a small degree yet it is. This coupling will be removed from the public API providing the opportunity to provide an alternative implementation of Vert.x 5 based on Netty 5 during the lifetime of Vert.x 5.
+
+Vert.x 5 will provide the opportunity to provide a Netty 5 implementation along with a Netty 4 version at a later stage of the 5.x development.
+
+Code duplication for Netty 5 might be necessary in a few places
+- SQL clients relies on custom handlers
+- MQTT client relies on Netty codecs
+
+Such duplication shall be kept to the minimum and likely require a refactoring.
 
 ### SQL Client
 
@@ -99,6 +129,15 @@ We continue to support it, although we won't encourage to use it. Modern micro s
 - CLI and documentation removal
 - Deprecate corresponding configuration (VertxOptions)
 
+### Docker
+
+Docker image generation is dropped.
+
+### Mongo client
+
+### RabbitMQ client
+
+### OpenAPI
 
 ### Vert.x Web
 
