@@ -48,6 +48,10 @@ We will recommend using the latest Java LTS version and support Java 11 as minim
 - Permitted types is the new default
 - Buffer might become a data object instead of being a generated type
 
+### API improvements
+
+- [vertx-core](https://github.com/eclipse-vertx/vert.x/issues/4606)
+
 ### Netty 5
 
 The Vert.x public API is coupled to Netty 4, by a small degree yet it is. This coupling will be removed from the public API providing the opportunity to provide an alternative implementation of Vert.x 5 based on Netty 5 during the lifetime of Vert.x 5.
