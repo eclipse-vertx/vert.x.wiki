@@ -10,7 +10,8 @@ After two years and a few minor versions, it is time to deliver a new major Vert
 
 ## Disclaimer
 
-- This document is not a roadmap, rather a description of what Vert.x 5 shall be and not be
+- This document is not a formal roadmap, rather a description of what Vert.x 5 shall be and not be, defining the major themes of the release
+- We recognise that sometimes the landscape changes and a project needs to adapt, therefore the scope of Vert.x 5 is subject to potential changes
 - This document targets Vert.x 5 (i.e 5.x releases)
 
 ## Development
