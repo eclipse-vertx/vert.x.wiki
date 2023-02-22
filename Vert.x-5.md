@@ -55,6 +55,12 @@ The implementation can be achieved in several steps
 2. Transport switch: Vert.x gRPC client and server
 3. Protofile generation: generate a Protofile from the service proxy interfaces (services and messages).
 
+#### Event-bus bridge
+
+Vert.x already supports SockJS or TCP bridge in various languages. A gRPC bridge complements this bridge offering with minimal maintenance of the client, as only a protofile is required.
+
+Combined with grpc-web, it extends the Vert.x event-bus to the browser in a similar fashion than the SockJS event-bus bridge does. This does not replace the SockJS bridge, rather it complements it.
+
 ### ReactiveX
 
 - Drop RxJava support
