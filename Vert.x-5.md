@@ -48,9 +48,10 @@ We will recommend using the latest Java LTS version and support Java 11 as minim
 - Permitted types is the new default
 - Buffer might become a data object instead of being a generated type
 
-### API improvements
+### Core
 
-- [vertx-core](https://github.com/eclipse-vertx/vert.x/issues/4606)
+- [API improvements](https://github.com/eclipse-vertx/vert.x/issues/4606)
+- Remove TCP write handlers
 
 ### Netty 5
 
