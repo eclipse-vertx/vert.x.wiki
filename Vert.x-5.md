@@ -18,6 +18,8 @@ After two years and a few minor versions, it is time to deliver a new major Vert
 
 We expect Vert.x 5 to be released in 2023.
 
+After the Vert.x 4.4 release, the 4.4 branches will be created and the master/main branches will be switched to 5.0.0-SNAPSHOT. 4.x, x > 4 branches will be created from the 4.x branches when necessary.
+
 ## Impacts
 
 ### Vert.x 4
@@ -51,7 +53,7 @@ We will recommend using the latest Java LTS version and support Java 11 as minim
 ### Core
 
 - [API improvements](https://github.com/eclipse-vertx/vert.x/issues/4606)
-- Remove TCP write handlers
+- TCP write handler removal
 
 ### Netty 5
 
@@ -135,17 +137,47 @@ We continue to support it, although we won't encourage to use it. Modern micro s
 - CLI and documentation removal
 - Deprecate corresponding configuration (VertxOptions)
 
-### Docker
+### Health-checks
 
-Docker image generation is dropped.
-
-### Mongo client
-
-### RabbitMQ client
+The project has odd dependencies, like vertx-web, vertx-jdbc-client, vertx-service-discovery. Such dependencies are brought onto cluster managers. We should somehow handle this more gracefully.
 
 ### OpenAPI
 
+The current OpenAPI module has many dependencies on several modules and makes many assumptions (both at the spec level and at the implementation level). This is a major blocker for the upgrade to OpenAPI 3.1.
+
+A rewrite of OpenAPI is currently developed, it will be available astech preview in Vert.x 4.4 to replace the current implementation with full support in 5, the goals are:
+
+- use vertx-json-schema which already supports the latest required schema version
+- avoid randomly loading network resources to comply with security best practices
+- document analysis and and validators generation shall be independent from Vert.x Web, to allow potential AsyncAPI support use this module in a wider range of components (e.g.: kafka, schemaless databases, etc…)
+- provide response responses validation
+
+### Mongo client
+
+We expect a rewrite of the Mongo client that would be developed in Vert.x 4 in tech preview to replace the current client with full support in 5.
+
+### RabbitMQ client
+
+We expect a rewrite of the RabbitMQ client that would be developed in Vert.x 4 in tech preview to replace the current client with full support in 5.
+
 ### Vert.x Web
+
+#### Routing algorithm overhaul
+
+The current routing algorithm uses a list of routes and each route a list of handlers. It has some drawbacks leading to serious configuration problems that are not easily detectable, e.g route shading, when a top-level route catches more requests than the routes expected to catch later on the list does. Rendering the last added routes unreachable.
+
+For Vert.x 5 the router shall be replaced with a compressed tree (CTrie) algorithm. This algorithm as several advantages at runtime over the current implementation:
+
+- No route shadowing: since routes are tree leafs, reachability can be computed for any request.
+- Optimized lookup:
+  - it only happens once
+  - avoids the current chain of regular expression checks and can be done in less than O(log n) where n is the of the path to search
+- Filter and handlers can be optimized with a “build/compile” method to be propagated in the right order to the leafs, which ensures that in terms of memory/allocations we can run in O(1)
+- Imperative lookup/build algorithm: given that we expect the lookup/insert operations to be fast, we allow the handler execution to be either synchronous or asynchronous, paving the way to future developments
+
+### Docker
+
+Docker image generation is dropped.
 
 
 
