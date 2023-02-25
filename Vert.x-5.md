@@ -179,5 +179,10 @@ For Vert.x 5 the router shall be replaced with a compressed tree (CTrie) algorit
 
 Docker image generation is dropped.
 
+## Project hygiene
 
+### Wiki
 
+The current wiki currently is used for multiple purposes, among all the release notes and deprecations changes are stored there, which makes the wiki barely usable.
+
+A new wiki should be used to contain actual useful content (RFCs).
