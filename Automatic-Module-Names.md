@@ -109,7 +109,7 @@ Vertx OpenAPI | vertx-openapi | io.vertx.openapi | Done
 Vertx Json Schema | vertx-json-schema | io.vertx.jsonschema | Todo
 Vertx URI Template | vertx-uri-temlate | io.vertx.uritemplate | Todo
 
-## HTTTP Proxy
+## HTTP Proxy
 
 Component | Artifact id | Automatic Module Name | Status 
 --- | --- | --- | --- 
