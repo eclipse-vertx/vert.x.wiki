@@ -212,10 +212,10 @@ Maven Service Factory | vertx-maven-service-factory | N/A | -
 Component | Artifact id | Automatic Module Name | Status 
 --- | --- | --- | --- 
 gRPC | vertx-grpc | io.vertx.grpc | [✓](https://github.com/vert-x3/vertx-grpc/pull/69)
-gRPC | vertx-grpc-client | io.vertx.grpc.client | ✓
-gRPC | vertx-grpc-server | io.vertx.grpc.server | ✓
-gRPC | vertx-grpc-common | io.vertx.grpc.common | ✓
-gRPC | vertx-grpc-context-storage | N/A | -
+gRPC Client | vertx-grpc-client | io.vertx.grpc.client | ✓
+gRPC Server | vertx-grpc-server | io.vertx.grpc.server | ✓
+gRPC Common | vertx-grpc-common | io.vertx.grpc.common | ✓
+gRPC Context Storage | vertx-grpc-context-storage | N/A | -
 gRPC protoc plugin | vertx-grpc-protoc-plugin | N/A | - 
 
 ## Internal Magic
