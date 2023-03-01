@@ -181,7 +181,8 @@ Stack Manager | vertx-stack-manager | N/A | -
 Component | Artifact id | Automatic Module Name | Status 
 --- | --- | --- | --- 
 Zipkin | vertx-zipkin | io.vertx.tracing.zipkin | [✓](https://github.com/eclipse-vertx/vertx-tracing/pull/5)
-Opentracing | vertx-opentracing | io.vertx.tracing.opentracing | [✓](https://github.com/eclipse-vertx/vertx-tracing/pull/5)
+OpenTracing | vertx-opentracing | io.vertx.tracing.opentracing | [✓](https://github.com/eclipse-vertx/vertx-tracing/pull/5)
+OpenTelemetry | vertx-opentelemetry | io.vertx.tracing.opentelemetry | ✓
 
 ## Testing
 Component | Artifact id | Automatic Module Name | Status 
