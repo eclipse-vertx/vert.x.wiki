@@ -17,18 +17,18 @@ Vertx core | vertx-core | io.vertx.core | [✓](https://github.com/eclipse-vertx
 ## Web
 Component | Artifact id | Automatic Module Name | Status 
 --- | --- | --- | --- 
-Vertx web | vertx-web | io.vertx.web | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
-Vertx web client | vertx-web-client | io.vertx.web.client | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
-Vertx web common | vertx-web-common | io.vertx.web.common | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
-Vertx web OpenAPI | vertx-web-openapi | io.vertx.web.openapi | [✓](https://github.com/vert-x3/vertx-web/pull/1516)
-Vertx web validation | vertx-web-validation | io.vertx.web.validation | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
-Vertx web templates | vertx-web-templ-[x] | io.vertx.web.template.[x] | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
-Vertx web API | vertx-web-api-contract | io.vertx.web.apicontract | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
-Vertx web API service | vertx-web-api-service | io.vertx.web.apiservice | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
+Web | vertx-web | io.vertx.web | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
+Web client | vertx-web-client | io.vertx.web.client | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
+Web common | vertx-web-common | io.vertx.web.common | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
+Web OpenAPI | vertx-web-openapi | io.vertx.web.openapi | [✓](https://github.com/vert-x3/vertx-web/pull/1516)
+Web validation | vertx-web-validation | io.vertx.web.validation | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
+Web templates | vertx-web-templ-[x] | io.vertx.web.template.[x] | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
+Web API | vertx-web-api-contract | io.vertx.web.apicontract | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
+Web API service | vertx-web-api-service | io.vertx.web.apiservice | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
 Web GraphQL Handler | vertx-web-graphql | io.vertx.web.graphql | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
 Web sstores | vertx-web-sstore-[x] | io.vertx.web.sstore.[x] | [✓](https://github.com/vert-x3/vertx-web/pull/1608)
 Web Proxy | vertx-web-proxy | io.vertx.web.proxy | ✓
-Web OpenAPI Rtouer | vertx-web-openapi-router | io.vertx.web.openapi.router | ✓
+Web OpenAPI Router | vertx-web-openapi-router | io.vertx.web.openapi.router | ✓
 
 ## Data access
 
