@@ -14,6 +14,30 @@ After two years and a few minor versions, it is time to deliver a new major Vert
 - We recognise that sometimes the landscape changes and a project needs to adapt, therefore the scope of Vert.x 5 is subject to potential changes
 - This document targets Vert.x 5 (i.e 5.x releases)
 
+## Major themes
+
+### Callback sanitization
+
+The future programming model has been introduced in Vert.x 4 as an alternative to callbacks, components introduced in Vert.x 4 (like HTTP proxy, gRPC or OpenAPI) exlusively support futures. Vert.x 5 removes the callback model from the entire stack impacting all components that have been in the Vert.x 3 stack. This impacts the Vert.x API but also code generators.
+
+### Update to base Java 11
+
+Vert.x 3 was written for Java 8, Vert.x kept the Java 8 compatiblity to ease migration since at this time Java 8 was still the most ubiquitous Java version. Per se, Vert.x does not require very recent Java features (until virtual thread will be required) and Vert.x 5 choses Java 11 as base version. Note that we actually advocate to use the LTS but we want to remain compatible with Java 11.
+
+The Java stack has evolved and Vert.x needs to modernize in a few areas such has biased locking, finalizer.
+
+### Revised components
+
+A few components needs to be upgraded and provide a better API which includes OpenAPI, Mongo client and RabbitMQ client.
+
+### API improvements
+
+In a few areas, the Vert.x API should be cleaned up and/or improved.
+
+### Cleanup
+
+The Netty 4 API is apparent in a few public API classes, this should be removed to have the opportunity to provide an alternative Netty 5 version. A few components will be also removed from the stack, such components were actually not documented anymore.
+
 ## Development
 
 We expect Vert.x 5 to be released in 2023.
