@@ -24,3 +24,13 @@ todo
   - Mongo
   - Kafka
   - RabbitMQ
+
+## High level architecture
+
+Vert.x core defines an API for obtaining alternative configured clients and an SPI for third party integration as well as an implementation that performs DNS resolution.
+
+Vert.x client integrations
+
+Extra project define SPI implementations, e.g Kubernetes.
+
+
