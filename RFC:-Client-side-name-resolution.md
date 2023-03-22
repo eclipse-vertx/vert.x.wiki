@@ -7,11 +7,11 @@ This proposal aims to enhance the name resolution resolution with alternative re
 ## Goals
 
 - provide an alternative configuration of a Vert.x client resolving a logical name to an inet address or socket address.
-- any Vert.x client should be capable of using it
+- any Vert.x client should be capable of using it when it makes sense
 
 ## Non goals 
 
-todo
+- not be a fault tolerance mechanism or retry mechanism
 
 ## Current status
 
