@@ -35,13 +35,15 @@ This RFC is split in two parts
 1/ An API that provides client capable of doing alternative resolution
 2/ An SPI that defines name resolution used by clients, name resolution can be statefull (list of addresses, selection state e.g. Round-Robin)
 
-## Vert.x HTTP client implementation
+In addition a Vert.x project implementing the SPI will likely be created to provide replace the vertx-service-discovery project.
 
-The HTTP client relies on a connection manager that maintains a list of endpoints keyed by various attributes (server name and port, proxy options, ...), each endpoint relies on a pool to manage connections to the remote server.
+## HTTP client
 
-We can introduce a new connection manager that delegates to the original connection manager that performs the resolution of the name. Therefore the state shall be maintained by this connection manager as a map of name -> endpoint, each endpoint holding the state of the resolver. This connection manager would interact with the original connection manager to be aware of the state of the corresponding endpoint (e.g the endpoint is disposed because all TCP connections are closed) to notify the resolver.
+The HTTP client relies on a connection manager that maintains a list of endpoints keyed by various attributes (server name and port, proxy options, ...), each endpoint manages connection using a pool of connections. When a connection is needed, an endpoint if created, whe a pool is empty, its endpoint is disposed.
 
-This architecture allows to maintain the pool configuration for socket connections, so a name resolver to a particular endpoint would use the same connection if that endpoint is used directly or if another name resolves to this same endpoint again.
+We can introduce a connection manager that delegates to the original connection manager that performs the resolution of the name. Therefore the state shall be maintained by this connection manager as a map of name -> endpoint, each endpoint holding the state of the resolver. This connection manager  interacts then with the original connection manager to be aware of the state of the corresponding endpoint (e.g the endpoint is disposed because all TCP connections are closed) to notify the resolver.
+
+This architecture allows to maintain the pool configuration for socket connections, so a resolver to a particular endpoint would use the same connection if that endpoint is used directly or if another name resolves to this same endpoint again.
 
 There are a few other things we need to clarify like interaction with a proxy server which are done on a a per host basis.
 
