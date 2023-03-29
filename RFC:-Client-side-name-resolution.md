@@ -8,6 +8,7 @@ This proposal aims to enhance the name resolution resolution with alternative re
 
 - provide an alternative configuration of a Vert.x client resolving a logical name to an inet address or socket address.
 - any Vert.x client should be capable of using it when it makes sense
+- supersede vertx-service-discovery (Vert.x 5)
 
 ## Non goals 
 
@@ -25,28 +26,24 @@ This proposal aims to enhance the name resolution resolution with alternative re
   - Kafka
   - RabbitMQ
 
-## High level architecture
+Some clients are capable of connection pooling.
 
-The effort is two fold
+## About this RFC
 
-- Define an API to obtain a client capable of doing alternative resolution
-- Define an SPI to delegate such resolution to a thirdparty provider
+This RFC is split in two parts
 
-The target selector maintains usually some state (list of addresses, selection algorithm like round-robin) and such state must be managed by the client in order to keep it consistent and up to date from the perspective of the client.
+1/ An API that provides client capable of doing alternative resolution
+2/ An SPI that defines name resolution used by clients, name resolution can be statefull (list of addresses, selection state e.g. Round-Robin)
 
-Such state interacts with the client pool and therefore we expect the machinery to interact with the SPI implementation.
+## Vert.x HTTP client implementation
 
-## Architecture for Vert.x HTTP client
+The HTTP client relies on a connection manager that maintains a list of endpoints keyed by various attributes (server name and port, proxy options, ...), each endpoint relies on a pool to manage connections to the remote server.
 
-The HTTP client uses a connection manager which maintains a list of endpoints keyed by various attributes (server name and port, proxy options, ...), each endpoint relies on a pool to manage connections to the remote server.
+We can introduce a new connection manager that delegates to the original connection manager that performs the resolution of the name. Therefore the state shall be maintained by this connection manager as a map of name -> endpoint, each endpoint holding the state of the resolver. This connection manager would interact with the original connection manager to be aware of the state of the corresponding endpoint (e.g the endpoint is disposed because all TCP connections are closed) to notify the resolver.
 
-We can introduce a additional connection manager that delegates to the original connection manager that would perform the resolution of the name. Therefore the state would be maintained by this connection manager as a map of name -> endpoint, each endpoint holding the state of the resolver. This connection manager would interact with the original connection manager to be aware of the state of the corresponding endpoint (e.g the endpoint is disposed because all TCP connections are closed) to notify the resolver.
+This architecture allows to maintain the pool configuration for socket connections, so a name resolver to a particular endpoint would use the same connection if that endpoint is used directly or if another name resolves to this same endpoint again.
 
-This split architecture allows to maintain the pool configuration for socket connections, so a name resolver to a particular endpoint would use the same connection if that endpoint is used directly or if another name resolves to this same endpoint again.
+There are a few other things we need to clarify like interaction with a proxy server which are done on a a per host basis.
 
 We can expect this to be valid also for Vert.x client using the Vert.x pool (SQL client, Redis client and mail client) or based on the HTTP client (Web client, gRPC client).
-
-## Resolver implementations
-
-todo.
 
