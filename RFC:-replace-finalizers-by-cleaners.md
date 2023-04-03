@@ -2,7 +2,7 @@
 
 Vert.x relies on Java finalisation to close client resources that have not been closed explicitly such as HTTP, TCP or SQL clients.
 
-Java finalizers have been deprecated for removal in https://openjdk.org/jeps/421[JEP 421] and, Vert.x should replace them with  https://docs.oracle.com/javase/9/docs/api/java/lang/ref/Cleaner.html[cleaners] introduced in Java 9.
+Java finalizers have been deprecated for removal in [JEP 421](https://openjdk.org/jeps/421) and, Vert.x should replace them with  [cleaners](https://docs.oracle.com/javase/9/docs/api/java/lang/ref/Cleaner.html) introduced in Java 9.
 
 ## Description
 
