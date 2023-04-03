@@ -11,7 +11,7 @@ Vert.x 4 uses a close future object for two purpose:
 - dependency tracking that cascades close resources (e.g closing a instance Vertx closes each HTTP client created from this instance)
 - cleanup resource when the close future is collected
 
-The way finalizer works allows this use case, that might not be supportable with cleaners: _A client is created, several connections are open to a remote server, the client does then keep a reference to the client, the client is closed when all client connections have been closed_ . This works because the Netty threads will reference the selectors which will retain the client until all connections are closed.
+The way finalizer works allows this particular use case, that might not be supportable with cleaners: _A client is created, several connections are open to a remote server, the client does then keep a reference to the client, the client is closed when all client connections have been closed_ . This works because the Netty threads will reference the selectors which will retain the client until all connections are closed. We should also determine wether that use case is relevant first.
 
 
 ## Open question
