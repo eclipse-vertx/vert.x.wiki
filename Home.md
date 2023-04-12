@@ -1,4 +1,8 @@
+## Vert.x 5
+
 - [Vert.x 5](https://github.com/eclipse-vertx/vert.x/wiki/Vert.x-5)
-- RFCs
-  - [Client side name resolution](https://github.com/eclipse-vertx/vert.x/wiki/RFC:-Client-side-name-resolution)
-  - [Replace finalization by cleaners](https://github.com/eclipse-vertx/vert.x/wiki/RFC:-Replace-finalization-by-cleaners)
+
+## RFCs
+
+- [Client side name resolution](https://github.com/eclipse-vertx/vert.x/wiki/RFC:-Client-side-name-resolution)
+- [Replace finalization by cleaners](https://github.com/eclipse-vertx/vert.x/wiki/RFC:-Replace-finalization-by-cleaners)
