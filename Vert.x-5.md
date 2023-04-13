@@ -149,6 +149,11 @@ Service factory is no longer adapted for delivering Vert.x services. For the mos
 - vertx-maven-service-factory
 - vertx-http-service-factory
 
+
+### Shared clients
+
+- Cleanup sharedXXX API and instead go through options.
+
 ### JDBC Client
 
 - JDBC client API is removed
