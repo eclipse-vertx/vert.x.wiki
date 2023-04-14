@@ -117,6 +117,8 @@ The implementation can be achieved in several steps
 2. Transport switch: Vert.x gRPC client and server
 3. Protofile generation: generate a Protofile from the service proxy interfaces (services and messages).
 
+Initial implementation supports request/response paradigm, we should add event streaming support on Vert.x event-bus to support the streaming use case.
+
 #### gRPC Event-bus bridge
 
 Vert.x already supports SockJS or TCP bridge in various languages. A gRPC bridge complements this bridge offering with minimal maintenance of the client, as only a protofile is required.
