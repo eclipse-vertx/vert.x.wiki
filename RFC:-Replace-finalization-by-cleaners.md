@@ -28,21 +28,21 @@ Vert.x 4 uses a close future object for two purposes:
 - dependency tracking that cascades close resources (e.g closing a instance Vertx closes each HTTP client created from this instance)
 - cleanup resource when the close future is collected
 
-### Shutdown sequence
+### Close sequence
 
-The shutdown sequence is a two steps procedure
+The close sequence is a two steps procedure
 
-- when the client initiates the shutdown procedure
+- when the client initiates the close procedure
   - it will not create new connections to the server
   - existing connections are disposed gracefully
 - after existing connections are disposed
   - the client is closed
   - all resources are released
 
-The shutdown procedure relies on a timeout to cease activity after the timeout deadline expired.
+The close procedure relies on a timeout to cease activity after the timeout deadline expired.
 
-The shutdown procedure can be triggered
-- when the developer invokes the shutdown method
+The close procedure can be triggered
+- when the developer invokes tha close method
 - when the client is collected by the cleaner
 - when the parent context is closed, such as verticle undeployment or on vertx instance close 
 
