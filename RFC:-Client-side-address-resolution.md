@@ -1,12 +1,12 @@
 ## Introduction
 
-Vert.x clients interact with remote servers using a DNS name resolution, resolving an inet address to a socket address.
+Vert.x clients interact with remote servers using socket addresses which are resolved from inet addresses using DNS.
 
-This proposal aims to enhance the name resolution resolution with alternative resolution (e.g Kubernetes) and selection (e.g round-robin)
+This proposal aims to allow the usage of unresolved addresses that would be resolved to socket addresses with resolver plugins (e.g Kubernetes) and selection (e.g round-robin)
 
 ## Goals
 
-- provide an alternative configuration of a Vert.x client resolving a logical name to an inet address or socket address.
+- provide an alternative configuration of a Vert.x client resolving an abstract address to an inet address or socket address.
 - any Vert.x client should be capable of using it when it makes sense
 - supersede vertx-service-discovery (Vert.x 5)
 
