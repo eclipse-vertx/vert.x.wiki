@@ -97,7 +97,7 @@ Such duplication shall be kept to the minimum and likely require a refactoring.
 
 SQL client is mature, no major changes happening, a few enhancements
  - TestContainer integration usability
- - Improvement of the query API that does not allow to chain mapper/collector
+ - Remove `Pool` subclasses
  - Prepared query builder to help building SQL query parameter placeholder syntax
 
 ### gRPC
