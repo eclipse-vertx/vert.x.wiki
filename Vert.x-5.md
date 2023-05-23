@@ -129,7 +129,7 @@ Combined with grpc-web, it extends the Vert.x event-bus to the browser in a simi
 
 ### ReactiveX
 
-- RxJava 1 should either be dropped or kept but removed from the docs
+- RxJava 1 kept but removed from the docs
 - Despite RxJava 3,the use RxJava 2 is still dominant
 - Prune callback support
 
