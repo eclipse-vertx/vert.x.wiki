@@ -42,6 +42,8 @@ The Netty 4 API is apparent in a few public API classes, this should be removed 
 
 We expect Vert.x 5 to be released in 2023.
 
+Here is the umbrella issue for tracking the overall progress https://github.com/vert-x3/issues/issues/610
+
 After the Vert.x 4.4 release, the 4.4 branches will be created and the master/main branches will be switched to 5.0.0-SNAPSHOT. 4.x, x > 4 branches will be created from the 4.x branches when necessary.
 
 ## Impacts
