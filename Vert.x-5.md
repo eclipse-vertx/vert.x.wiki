@@ -74,7 +74,7 @@ We will recommend using the latest Java LTS version and support Java 11 as minim
 
 - Asynchronous callbacks removal
 - Permitted types is the new default
-- Buffer might become a data object instead of being a generated type
+- Buffer might become a data object instead of being a generated type or be data object + vertxgen
 
 ### Core
 
