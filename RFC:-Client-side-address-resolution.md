@@ -39,9 +39,11 @@ In addition a Vert.x project implementing the SPI will likely be created to prov
 
 ## HTTP client
 
-The HTTP client relies on a connection manager that maintains a list of endpoints keyed by various attributes (server name and port, proxy options, ...), each endpoint manages connection using a pool of connections. When a connection is needed, an endpoint if created, whe a pool is empty, its endpoint is disposed.
+We introduce a new `Address` interface that represents an endpoint that can be addressed from a client, the `SocketAddress` interface inherits from `Address`. Clients will delegate to the SPI the resolution of `Address` to `SocketAddress`.
 
-We can introduce a connection manager that delegates to the original connection manager that performs the resolution of the name. Therefore the state shall be maintained by this connection manager as a map of name -> endpoint, each endpoint holding the state of the resolver. This connection manager  interacts then with the original connection manager to be aware of the state of the corresponding endpoint (e.g the endpoint is disposed because all TCP connections are closed) to notify the resolver.
+The HTTP client relies on a connection manager that maintains a list of endpoints keyed by various attributes (server name and port, proxy options, ...), each endpoint manages connections using a pool of connections. When a connection is needed, an endpoint is created, when a pool is empty, its endpoint is destroyed.
+
+A new connection manager delegates to the original connection manager and performs the resolution of `Address` to `SocketAddress`. Therefore the state shall be maintained by this connection manager as a map of address -> endpoint, each endpoint holding the state of the resolver. This connection manager interacts then with original connection managers to be aware of the state of the corresponding endpoint (e.g the endpoint is disposed because all TCP connections are closed) to notify the resolver when an logical endpoint should be destroyed
 
 This architecture allows to maintain the pool configuration for socket connections, so a resolver to a particular endpoint would use the same connection if that endpoint is used directly or if another name resolves to this same endpoint again.
 
