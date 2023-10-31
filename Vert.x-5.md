@@ -40,7 +40,7 @@ The Netty 4 API is apparent in a few public API classes, this should be removed 
 
 ## Development
 
-We expect Vert.x 5 to be released in 2023.
+We aim Vert.x 5 to be released in the first half of 2024.
 
 Here is the umbrella issue for tracking the overall progress https://github.com/vert-x3/issues/issues/610
 
