@@ -4,7 +4,7 @@ Vert.x 5 starts to introduce the builder pattern when an object created by the A
 - set programmatically an SPI like cluster manager, address resolver, ...
 - ...
 
-For the sake of API consistency, builders should follow guidelines.
+For the sake of API consistency, builders should follow guidelines:
 
 ## Main options configuration
 
