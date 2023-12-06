@@ -32,3 +32,13 @@ HttpClient client = vertx.httpClientBuilder().with(new HttpClientOptions()).with
 - avoid `setXXX` which is usually avoided in Vert.x API (besides data objects)
 - but it does not always have to be `withXXX`, e.g. `PgClient.builder().connectingTo(connectOptionsSupplier).build()`
 
+## Mandatory parameters
+
+Sometimes, an object depends on other objects, and cannot be instantiated without them.
+In this case, it is fine for the builder creation method to take parameters:
+
+```java
+GraphiQLHandler handler = GraphiQLHandler.builder(vertx) // cannot be created without a Vert.x instance
+      .with(options)
+      .build();
+```
