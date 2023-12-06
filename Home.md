@@ -1,6 +1,7 @@
 ## Vert.x 5
 
 - [Vert.x 5](https://github.com/eclipse-vertx/vert.x/wiki/Vert.x-5)
+- [Common guidelines for writing builders API](https://github.com/eclipse-vertx/vert.x/wiki/Builder-pattern-guidelines)
 
 ## RFCs
 
