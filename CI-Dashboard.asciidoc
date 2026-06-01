@@ -81,7 +81,7 @@ image:https://github.com/eclipse-vertx/vertx-rabbitmq-client/actions/workflows/c
 image:https://github.com/vert-x3/vertx-kafka-client/actions/workflows/ci-5.x-stable.yml/badge.svg["Build Status", link="https://github.com/vert-x3/vertx-kafka-client/actions/workflows/ci-5.x-stable.yml"]
 image:https://github.com/vert-x3/vertx-consul-client/actions/workflows/ci-5.x-stable.yml/badge.svg["Build Status", link="https://github.com/vert-x3/vertx-consul-client/actions/workflows/ci-5.x-stable.yml"]
 image:https://github.com/vert-x3/vertx-cassandra-client/actions/workflows/ci-5.x-stable.yml/badge.svg["Build Status", link="https://github.com/vert-x3/vertx-cassandra-client/actions/workflows/ci-5.x-stable.yml"]
-image:https://github.com/vert-x3/vertx-bridge-common/actions/workflows/ci-5.x-stable.yml/badge.svg["Build Status", link="https://github.com/vert-x3/vertx-bridge-common/actions/workflows/ci-5.x-stable.yml"]
+image:https://github.com/eclipse-vertx/vertx-eventbus-bridges/actions/workflows/ci-5.x-stable.yml/badge.svg["Build Status", link="https://github.com/eclipse-vertx/vertx-eventbus-bridges/actions/workflows/ci-5.x-stable.yml"]
 image:https://github.com/vert-x3/vertx-tcp-eventbus-bridge/actions/workflows/ci-5.x-stable.yml/badge.svg["Build Status", link="https://github.com/vert-x3/vertx-tcp-eventbus-bridge/actions/workflows/ci-5.x-stable.yml"]
 image:https://github.com/vert-x3/vertx-stomp/actions/workflows/ci-5.x-stable.yml/badge.svg["Build Status", link="https://github.com/vert-x3/vertx-stomp/actions/workflows/ci-5.x-stable.yml"]
 image:https://github.com/vert-x3/vertx-proton/actions/workflows/ci-5.x-stable.yml/badge.svg["Build Status", link="https://github.com/vert-x3/vertx-proton/actions/workflows/ci-5.x-stable.yml"]
@@ -100,7 +100,7 @@ image:https://github.com/vert-x3/vertx-infinispan/actions/workflows/ci-5.x-stabl
 image:https://github.com/vert-x3/vertx-ignite/actions/workflows/ci-5.x-stable.yml/badge.svg["Build Status", link="https://github.com/vert-x3/vertx-ignite/actions/workflows/ci-5.x-stable.yml"]
 image:https://github.com/vert-x3/vertx-zookeeper/actions/workflows/ci-5.x-stable.yml/badge.svg["Build Status", link="https://github.com/vert-x3/vertx-zookeeper/actions/workflows/ci-5.x-stable.yml"]
 image:https://github.com/eclipse-vertx/vertx-launcher/actions/workflows/ci-5.x-stable.yml/badge.svg["Build Status (5.x)",link="https://github.com/eclipse-vertx/vertx-launcher/actions/workflows/ci-5.x-stable.yml"]
-image:https://github.com/vert-x3/vertx-stack/actions/workflows/ci-5.x-stable.yml/badge.svg["Build Status", link="https://github.com/vert-x3/vertx-stack/actions/workflows/ci-5.x.yml"]
+image:https://github.com/vert-x3/vertx-stack/actions/workflows/ci-5.x-stable.yml/badge.svg["Build Status", link="https://github.com/vert-x3/vertx-stack/actions/workflows/ci-5.x-stable.yml"]
 
 # Vert.x 4
 
